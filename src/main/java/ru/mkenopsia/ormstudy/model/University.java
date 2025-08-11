@@ -1,5 +1,6 @@
 package ru.mkenopsia.ormstudy.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,5 +25,6 @@ public class University {
     private String city;
 
     @OneToMany(mappedBy = "university", fetch = FetchType.LAZY)
+    @JsonBackReference
     private List<Student> students = new ArrayList<>();
 }

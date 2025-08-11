@@ -1,5 +1,6 @@
 package ru.mkenopsia.ormstudy.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -22,5 +23,6 @@ public class Project {
             name = "c_student_id",
             foreignKey = @ForeignKey(name = "fk_project_student")
     )
+    @JsonBackReference
     private Student student;
 }

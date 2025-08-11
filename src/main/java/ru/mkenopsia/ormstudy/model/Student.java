@@ -1,12 +1,22 @@
 package ru.mkenopsia.ormstudy.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
+//@NamedEntityGraph(
+//        name = "Student.withAchievementsAndProjects",
+//        attributeNodes = {
+//                @NamedAttributeNode("achievements"),
+//                @NamedAttributeNode("projects")
+//        }
+//)
 @Entity
 @Getter
 @Setter
@@ -30,6 +40,7 @@ public class Student {
     private Integer course;
 
     @ManyToOne
+    @JsonManagedReference
     @JoinColumn(
             name = "c_university_id",
             foreignKey = @ForeignKey(name = "fk_student_university")
@@ -45,8 +56,10 @@ public class Student {
             foreignKey = @ForeignKey(name = "fk_student_achievement_student"),
             inverseForeignKey = @ForeignKey(name = "fk_student_achievement_achievement")
     )
-    private List<Achievement> achievements = new ArrayList<>();
+    @JsonManagedReference
+    private Set<Achievement> achievements = new HashSet<>();
 
     @OneToMany(mappedBy = "student", fetch = FetchType.LAZY)
-    private List<Project> projects;
+    @JsonManagedReference
+    private Set<Project> projects;
 }
